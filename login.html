@@ -1,34 +1,104 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <title>Login | Gravitask</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
 
+<!--Login Page-->
+<!--Author : Norah Njonjo-->
+
+<html lang="en">
+
+<head>
+
+    <title>Gravitask - Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
+    <link rel="stylesheet" href="css/style.css">
+
+
+</head>
 <body>
 
-    <header>
-        <a href="index.html" class="logo">*GRAVITASK*</a>
+    <header class="navbar">
+        <a href="index.html" class="brand">
+            <img src="images/gravitask_logo.png" alt="Gravitask logo" width="48">
+            <span>Gravitask</span>
+        </a>
+
+
+        <div class="authlinks">
+            <a href="login.html">Log In</a>
+            <a href="register.html" id="reg-button">Register</a>
+
+        </div>
+
     </header>
 
-    <main>
 
-        <h1>Welcome back</h1>
-        <form id="loginForm">
-            <label for="username">Username</label>
-            <input type="text" id="username" name="username"
-                   placeholder="Enter your username" required>
+    <main class="authpage">
 
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password"
-                   placeholder="Enter your password" required>
+        <div class="auth-block">
+            <h1>Welcome back.</h1>
+            <form id="loginform">
+                <img src="images/person.png" alt="lock.png" height="20px" width="20px">
+                <label for="username">Username</label><br>
+                <input type="text" id="username" name="username" placeholder="Enter your username"
+                autocomplete="username" required><br><br>
 
-            <button type="submit">Log in</button>
-        </form>
+                <img src="images/lock.png" alt="lock.png" height="20px" width="20px">
+                <label for="password">Password</label><br>
+                <input type="text" id="pwd" name="password" placeholder="Enter your password"
+                autocomplete="username" required>
+
+                <p id="loginError" role="alert"></p>
+
+                <button type="submit" class="auth-submit">Log in →</button>
+            </form>
+
+        </div>
+
+
+
     </main>
 
 
+    </body>
 
 
-</body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</html>

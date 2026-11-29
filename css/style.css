@@ -1,3 +1,4 @@
+/*************** index.html ******************/
 
 * {
     box-sizing: border-box;
@@ -12,16 +13,16 @@ body {
 }
 
 
-
+/* header of index.html */
 .authlinks {
     display:flex;
     align-items: center;
     gap: 30px;
-    padding: 12px 22px;
+    padding: 12px 22px; 
     border-radius: 8px;
 }
 
-.authlinks a {
+.authlinks a { 
     text-decoration: none;
     color:#29211B;
 }
@@ -55,7 +56,7 @@ body {
 }
 
 
-
+/* body of index.html */
 
 
 
@@ -63,10 +64,9 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 650px;
+    min-height: calc(100vh - 86px);
+    width: 100%;
     padding: 40px 5%;
-    position: relative;
-    overflow: hidden;
 }
 
 
@@ -129,7 +129,85 @@ body {
 
 
 .study-image {
-    width: 55%;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 55vw;
+    max-width: 850px;
     height: auto;
-    object-fit: contain;
+    display: block;
+}
+
+/*************** end of index.html **************/
+
+/*************** login.html & register.html **************/
+
+.authpage {
+    background-color: #F5EFE6;
+    min-height: calc(100vh - 100px);
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+
+}
+
+.auth-block {
+    background-color: #FBF7F0;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+
+
+    width: 50%;
+    padding: 40px;
+}
+
+.auth-block h1 { /*for "Welcome back" */
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif; /* fonts similar to Cormorant Garamond */
+    font-size: 50px;
+    text-align: center;
+    font-weight: normal;
+    margin: 0 0 10px;
+
+
+}
+
+.auth-block form {
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.auth-block input {
+   width: 100%;
+    padding: 9px;
+    background-color: #FFFCF7;
+    border: 1px solid #E3DCD2;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+
+
+}
+
+.auth-block label {
+    font-size: 17px;
+    font-family: "Playfair Display";
+    letter-spacing: 0.05em;
+}
+
+.auth-submit {
+    width: 100%;
+    padding: 11px;
+    background-color: #29221C;
+    color: #FFFFFF;
+    border-radius: 8px;
+    font-size: 15px;
+
+}
+
+.auth-submit:hover {
+
+    cursor: pointer;
+    background-color: #4A3C32;
 }
