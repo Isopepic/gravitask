@@ -458,6 +458,40 @@ body {
     padding: 25px 0 0 0;
 }
 
+/* javascript tags added */
+
+.weeks-div {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(230px, 1fr));
+    gap: 18px;
+    overflow-x: auto;
+}
+
+.week-column {
+    background-color: #FFFCF7;
+    border: 1px solid #E2D8CB;
+    border-radius: 12px;
+    padding: 18px;
+    min-height: 350px;
+}
+
+.event-card {
+    background-color: #F5EFE6;
+    border: 2px solid #D4C6B8;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 12px;
+}
+
+.event-card h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+}
+
+.event-card p {
+    margin: 0;
+    font-size: 13px;
+}
 
 
 

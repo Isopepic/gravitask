@@ -14,6 +14,7 @@ const closeSubjectBtn = document.getElementById("closeSubjectBtn");
 const cancelSubjectBtn = document.getElementById("cancelSubjectBtn");
 
 const subjects = [];
+const events = [];
 
 const subjectForm = document.getElementById("addSubjectForm");
 const subjectTitle = document.getElementById("subjectTitle");
@@ -35,7 +36,7 @@ closeEventBtn.addEventListener("click", function () {
 
 cancelEventBtn.addEventListener("click", function () {
     eventPopup.hidden = true;
-}); // works now
+}); 
 
 
 
@@ -138,6 +139,21 @@ eventForm.addEventListener("submit", function (event) {
     }
     // reset error msg
     eventError.textContent = "";
+
+    const newEvent = {
+        title: document.getElementById("eventTitle").value,
+        deadline: duedate,
+        subject: eventSubject.value,
+        weight: Number(document.getElementById("eventWeight").value)
+    };
+
+    events.push(newEvent);
+    displayEvent(newEvent);
+
+    eventForm.reset();
+    eventPopup.hidden = true;
+
+
 
 
 });
@@ -303,4 +319,57 @@ function prettyDatePrint(date) {
     return prettyDate;
 }
 
+function findEventWeek(deadline) {
+    const firstSunday = getSunday(new Date());
+
+    for (let i = 0; i < 8; i++) {
+        const start = addDays(firstSunday, i * 7);
+        const end = addDays(start, 7);
+
+        if (deadline >= start && deadline < end) {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+function displayEvent(eventData) {
+
+    const weekIndex = findEventWeek(eventData.deadline);
+
+    if (weekIndex === -1) return;
+
+    /* what i want 
+
+    <section class="week-column">
+        <div class="event-card"> 
+            <h3>Title of Event</h3>
+            <p>Due --deadline--</p>
+        </div>
+    </section>
+    */
+
+    const columns = document.getElementsByClassName("week-column");
+    const correctColumn = columns[weekIndex];
+
+    const card = document.createElement("div");
+    card.className = "event-card";
+    const title = document.createElement("p");
+    title.textContent = eventData.title;
+
+    const deadline = document.createElement("p");
+    deadline.textContent = "Due " + prettyDatePrint(eventData.deadline);
+
+    correctColumn.appendChild(card);
+    card.appendChild(title);
+    card.appendChild(deadline);
+
+
+
+}
+
+
 generateWeeks();
+
+
