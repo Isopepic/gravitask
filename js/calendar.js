@@ -21,6 +21,8 @@ const subjectError = document.getElementById("subjectError");
 
 const eventSubject = document.getElementById("eventSubject");
 
+const weeksContainer = document.getElementById("weeksContainer");
+
 // event buttons
 openEventBtn.addEventListener("click", function () {
     eventPopup.hidden = false;
@@ -193,3 +195,75 @@ subjectForm.addEventListener("submit", function (event) {
 
 
 });
+
+// schedule visual look
+
+function getSunday(date) {
+    const sunday = new Date(date);
+    const dayOfWeek = sunday.getDay();
+    sunday.setDate(sunday.getDate - dayOfWeek); //the date of this wek's sunday
+    sunday.setHours(0,0,0,0);
+    return sunday;
+
+}
+
+function addDays(date, numOfDays) {
+    const endDate = new Date(date);
+    endDate.setDate(endDate.getDate + numOfDays);
+    return endDate;
+}
+
+
+function prettyDatePrint(date) {
+    const dupDate = new Date(date);
+    const prettyDate = "";
+
+    switch(date.getMonth) {
+        case 0: 
+            prettyDate+="Jan";
+            break;
+        
+        case 1:
+            prettyDate+="Feb";
+            break;
+        case 2: 
+            prettyDate+="Mar";
+            break;
+        
+        case 3:
+            prettyDate+="Apr";
+            break;
+        case 4: 
+            prettyDate+="May";
+            break;
+        
+        case 5:
+            prettyDate+="Jun";
+            break;
+        case 6: 
+            prettyDate+="Jul";
+            break;
+        
+        case 7:
+            prettyDate+="Aug";
+            break;
+        case 8: 
+            prettyDate+="Sep";
+            break;
+        
+        case 9:
+            prettyDate+="Oct";
+            break;
+        case 10: 
+            prettyDate+="Nov";
+            break;
+        
+        case 11:
+            prettyDate+="Dec";
+            break;
+        
+    }
+
+    prettyDate+=dupDate.getDate;
+    return prettyDate;
+}
