@@ -2,6 +2,16 @@ const viewButtons = document.querySelectorAll(".radar-views button");
 
 let currentView = 7;
 
+function refreshRadar() {
+    document.querySelectorAll(".task-dot").forEach(function (dot) {
+        dot.remove();
+    });
+
+    radarEvents.forEach(function(task, index) {
+        displayDot(task, index);
+    })
+}
+
 for (const button of viewButtons) {
     button.addEventListener("click", function () {
         currentView = Number(button.dataset.days);
@@ -21,17 +31,19 @@ const radar = document.getElementById("radar");
 
 // will delete later
 const testEvents = [
-    { title: "Math homework", deadline: "2026-12-01", weight: 2, color: "#BFA299" },
-    { title: "COMP 307 project", deadline: "2026-12-03", weight: 5, color: "#624583" },
-    { title: "Study for exam", deadline: "2026-12-06", weight: 3, color: "#747A73" },
-    { title: "Final essay", deadline: "2026-12-12", weight: 4, color: "#8A6164" }
+    { name: "Math homework", deadline: "2026-12-01", weight: 2, color: "#BFA299" },
+    { name: "COMP 307 project", deadline: "2026-12-03", weight: 5, color: "#624583" },
+    { name: "Study for exam", deadline: "2026-12-06", weight: 3, color: "#747A73" },
+    { name: "Final essay", deadline: "2026-12-12", weight: 4, color: "#8A6164" }
 ];
+
+let radarEvents = testEvents;
 
 function daysUntil(deadline) {
     const today = new Date();
     today.setHours(0,0,0,0);
 
-    const duedate = new Date(deadline + "T00:00:00");
+    const duedate = new Date(deadline.slice(0,10) + "T00:00:00");
 
     const millisecondsDiff = duedate - today;
     const daysDiff = millisecondsDiff / (1000 * 60 * 60 * 24);
@@ -48,7 +60,7 @@ function displayDot(task, index) {
     const taskinfo = document.createElement("span");
     taskinfo.className = "task-info";
 
-    taskinfo.textContent = task.title + " | Due: " + task.deadline + " | Weight: " + task.weight;
+    taskinfo.textContent = task.name + " | Due: " + task.deadline + " | Weight: " + task.weight;
     dot.append(taskinfo);
 
     radar.appendChild(dot);
@@ -70,13 +82,5 @@ function displayDot(task, index) {
 
 refreshRadar();
 
-function refreshRadar() {
-    document.querySelectorAll(".task-dot").forEach(function (dot) {
-        dot.remove();
-    });
 
-    testEvents.forEach(function(task, index) {
-        displayDot(task, index);
-    })
-}
 

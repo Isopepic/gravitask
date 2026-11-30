@@ -36,7 +36,7 @@
 
         <div class="auth-block">
             <h1>Create an account.</h1>
-            <form id="loginform">
+            <form id="registerForm">
 
                 <img src="images/person.png" alt="lock.png" height="20px" width="20px">
                 <label for="username">Name</label><br>
@@ -55,7 +55,7 @@
 
                 <img src="images/lock.png" alt="lock.png" height="20px" width="20px">
                 <label for="password">Confirm Password</label><br>
-                <input type="password" id="pwd" name="password" placeholder="Enter your password"
+                <input type="password" id="confirmPwd" name="password" placeholder="Enter your password"
                 autocomplete="username" required>
 
                 <p id="passwordMismatch" role="alert"></p>
@@ -70,6 +70,8 @@
     </main>
 
 
+    <script src="js/api.js"></script>
+    <script src="js/register.js"></script>
     </body>
 
 
