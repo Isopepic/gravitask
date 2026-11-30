@@ -312,3 +312,68 @@ body {
 
 }
 
+/***** Popups ******/
+
+/** Add event/subj ***/
+
+.addevent-page, .addsubject-page {
+
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    background-color: rgba(41,24,38, 0.5);
+    position: fixed;
+    inset: 0;
+}
+
+.addevent-page[hidden], .addsubject-page[hidden] {
+    display: none;
+}
+
+.addevent-popup,
+.addsubject-popup {
+    background-color: #F5EFE6;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+
+    padding: 35px;
+    border-radius: 16px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+}
+
+.color-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 15px 0 25px;
+}
+
+.color-swatch {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+
+    
+}
+
+.color-swatch:hover {
+
+    cursor: pointer;
+    border: 3px solid #29221C;
+}
+
+.color-swatch input {
+
+    opacity: 0;
+}
+
+.color-swatch:has(input:checked) {
+
+    border: 3px solid #29221C;
+    box-shadow: 0 0 0 2px #29211B;
+}
+

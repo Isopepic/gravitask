@@ -38,7 +38,7 @@ closeSubjectBtn.addEventListener("click", function () {
     subjectPopup.hidden = true;
 });
 
-cancelSubjectBtn.addEventListener("click", function () {
-    subjectPopup.hidden = true;
-}); // doesnt work???
+cancelEventBtn.addEventListener("click", function () {
+    eventPopup.hidden = true;
+}); // works now
 
