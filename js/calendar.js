@@ -13,6 +13,13 @@ const cancelEventBtn = document.getElementById("cancelEventBtn");
 const closeSubjectBtn = document.getElementById("closeSubjectBtn");
 const cancelSubjectBtn = document.getElementById("cancelSubjectBtn");
 
+const subjects = [];
+
+const subjectForm = document.getElementById("addSubjectForm");
+const subjectTitle = document.getElementById("subjectTitle");
+const subjectError = document.getElementById("subjectError");
+
+const eventSubject = document.getElementById("eventSubject");
 
 // event buttons
 openEventBtn.addEventListener("click", function () {
@@ -128,6 +135,48 @@ eventForm.addEventListener("submit", function (event) {
     }
     // reset error msg
     eventError.textContent = "";
+
+
+});
+
+function colorChecked() {
+
+    for (const color of document.getElementsByClassName("subject-color")) {
+        if (color.checked) {
+            return color;
+        }
+    }
+    return null
+}
+
+subjectForm.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+    const subjectName = subjectTitle.value.trim();
+
+    const selectedColor = colorChecked().value;
+
+    if (subjects.length >= 6) { //too many subjs
+        subjectError.textContent = "You can only add up to 6 subjects.";
+        return;
+    }
+
+    for (const usedTuple of subjects) {
+        if (subjectName.toLowerCase() === usedTuple[0].toLowerCase()) {
+            subjectError.textContent = "No duplicate subject allowed.";
+            return;
+        }
+
+    }
+    // making the subject tuple
+    const newSubject = {
+    subjectName: subjectName,
+    subjectColor: selectedColor.value
+    };
+
+    subjects.push(newSubject);
+
+    //add subject to the add event
 
 
 });
