@@ -10,6 +10,7 @@
     <title>Gravitask - Deadline Radar</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width">
+    <link rel="stylesheet" href="css/orbit.css">
     <link rel="stylesheet" href="css/style.css">
 
 
@@ -32,8 +33,6 @@
                 
             </nav>
             
-                    <button type="button" class="add-event-button-hd" id="openSubjectBtn"><span style="font-size:120%">+</span>   Add Subject</button>
-                    <button type="button" class="add-event-button-hd" id="openEventBtn"><span style="font-size:120%">+</span>   Add Event</button>
                     <a href="index.html" class="logout-link">Logout</a>
             
         
@@ -44,14 +43,38 @@
     </header>
 
 
-    <main class="schedpage">
+    <main class="orbit-page">
 
-        <h1>Your Deadline Radar</h1>
-        <div class="radar-views">
-            
-            
+        <section class="radar-section">
 
-        </div>
+            <h1>Your Deadline Radar</h1>
+            <div class="radar-views">
+                
+                <button type="button" data-days="1">Day</button>
+                <button type="button" data-days="7">Week</button>
+                <button type="button" data-days="60">2 months</button>
+                <button type="button" data-days="180">6 months</button>
+
+            </div>
+            <div class="radar" id="radar">
+                <div class="radar-center">You</div>
+            </div>
+        </section>
+
+        <aside class="orbit-sidebar">
+
+            <section class="cookometer">
+                <h2>Cookometer</h2>
+                <div id="cookometerEmojis"></div>
+                <p id="cookometerMessage"></p>
+            </section>
+            <section class="advisor">
+                <h2>AI Advisor</h2>
+                <p id="advisorMessage">Your study advice will appear here.</p>
+            </section>
+
+        </aside>
+        
 
 
     </main>
