@@ -461,7 +461,7 @@ body {
 .schedpage h1 {
     text-align: center;
     color: #29221C;
-    font-family: "Playfair Display", Goergia, serif;
+    font-family: "Playfair Display", Georgia, serif;
     font-weight: normal;
     letter-spacing: 0.04em;
     padding: 15px;
@@ -484,7 +484,7 @@ body {
     border: 1px solid #E2D8CB;
     box-shadow: 0 4px 12px rgba(41, 33, 27, 0.12);
     text-align: center;
-    font-family: "Playfair Display", Goergia, serif;
+    font-family: "Playfair Display", Georgia, serif;
     border-radius: 12px;
     padding: 18px;
     min-height: 400px;

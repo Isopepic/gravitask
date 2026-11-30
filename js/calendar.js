@@ -357,8 +357,28 @@ function displayEvent(eventData) {
     card.className = "event-card";
 
     const weightColors = ["#76A77B", "#7A9CC6", "#E5C45C", "#CB7B50", "#C66B6B" ]
-
+    
     card.style.borderColor = weightColors[eventData.weight - 1];
+
+    const chosenSubject = subjects.find(function (subject) {
+        return subject.subjectName === eventData.subject;
+    });
+
+    const subjectColors = ["#BFA299",  "#747A73",  "#8A6164",  "#B6AE91",  "#71675D", "#624583"];
+    
+   let dotColor;
+
+    if (chosenSubject) {
+        const colorIndex = Number(chosenSubject.subjectColor) - 1;
+        dotColor = subjectColors[colorIndex];
+    } else {
+        dotColor = "#71675D"; //rsndom other color
+    }
+
+    const dot = document.createElement("span");
+    dot.className="subject-dot";
+    dot.style.backgroundColor = dotColor;
+
     const title = document.createElement("p");
     title.textContent = eventData.title;
 
@@ -366,6 +386,7 @@ function displayEvent(eventData) {
     deadline.textContent = "Due " + prettyDatePrint(eventData.deadline);
 
     correctColumn.appendChild(card);
+    card.append(dot);
     card.appendChild(title);
     card.appendChild(deadline);
 
