@@ -342,6 +342,11 @@ function displayEvent(eventData) {
 
     /* what i want 
 
+    <div class="subject-line">
+        <span class="subject-dot"></span>
+        <span>COMP 307</span>
+    </div>
+
     <section class="week-column">
         <div class="event-card"> 
             <h3>Title of Event</h3>
@@ -379,14 +384,24 @@ function displayEvent(eventData) {
     dot.className="subject-dot";
     dot.style.backgroundColor = dotColor;
 
+    const subjectLine = document.createElement("div");
+    subjectLine.className = "subject-line";
+
+    const subjectName = document.createElement("span");
+    subjectName.textContent = eventData.subject;
+
     const title = document.createElement("p");
     title.textContent = eventData.title;
 
     const deadline = document.createElement("p");
     deadline.textContent = "Due " + prettyDatePrint(eventData.deadline);
 
+    
+    subjectLine.append(dot);
+    subjectLine.append(subjectName);
+
     correctColumn.appendChild(card);
-    card.append(dot);
+    card.appendChild(subjectLine);
     card.appendChild(title);
     card.appendChild(deadline);
 
