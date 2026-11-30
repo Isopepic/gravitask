@@ -355,6 +355,10 @@ function displayEvent(eventData) {
 
     const card = document.createElement("div");
     card.className = "event-card";
+
+    const weightColors = ["#76A77B", "#7A9CC6", "#E5C45C", "#CB7B50", "#C66B6B" ]
+
+    card.style.borderColor = weightColors[eventData.weight - 1];
     const title = document.createElement("p");
     title.textContent = eventData.title;
 

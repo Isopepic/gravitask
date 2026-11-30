@@ -458,40 +458,84 @@ body {
     padding: 25px 0 0 0;
 }
 
+.schedpage h1 {
+    text-align: center;
+    color: #29221C;
+    font-family: "Playfair Display", Goergia, serif;
+    font-weight: normal;
+    letter-spacing: 0.04em;
+    padding: 15px;
+    
+
+}
+
 /* javascript tags added */
 
 .weeks-div {
     display: grid;
-    grid-template-columns: repeat(8, minmax(230px, 1fr));
+    grid-template-columns: repeat(8, 260px);
     gap: 18px;
     overflow-x: auto;
+    padding: 15px 25px 30px;
 }
 
 .week-column {
-    background-color: #FFFCF7;
+    background-color: #E2D4C5;
     border: 1px solid #E2D8CB;
+    box-shadow: 0 4px 12px rgba(41, 33, 27, 0.12);
+    text-align: center;
+    font-family: "Playfair Display", Goergia, serif;
     border-radius: 12px;
     padding: 18px;
-    min-height: 350px;
+    min-height: 400px;
+}
+
+.week-dates {
+    font-size: 13px;
+    margin: 0 0 20px;
+    color: #71675D;
+    letter-spacing: 0.05em;
+}
+
+.week-column h2 {
+    font-size: 24px;
+    font-weight: 500;
+    margin: 4px 0 8px;
+    color: #29221C;
 }
 
 .event-card {
     background-color: #F5EFE6;
-    border: 2px solid #D4C6B8;
+    border: 2px solid transparent;
+    box-shadow: 0 4px 12px rgba(41, 33, 27, 0.12);
     border-radius: 10px;
-    padding: 12px;
+    padding: 12px 30px;
     margin-top: 12px;
+    text-align: left;
+    font-family: "Playfair Display", Georgia, serif;
 }
 
 .event-card h3 {
     margin: 0 0 8px;
-    font-size: 15px;
+    font-size: 20px;
+    font-weight: 20;
 }
 
 .event-card p {
     margin: 0;
-    font-size: 13px;
+    font-size: 11px;
 }
 
+.subject-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
 
+.subject-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
 
