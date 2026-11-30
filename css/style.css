@@ -312,9 +312,9 @@ body {
 
 }
 
-/***** Popups ******/
+/******************** Popups ******/
 
-/** Add event/subj ***/
+/** Purely functional sutff ***/
 
 .addevent-page, .addsubject-page {
 
@@ -376,4 +376,88 @@ body {
     border: 3px solid #29221C;
     box-shadow: 0 0 0 2px #29211B;
 }
+
+/** More aesthetic stuff **/
+
+.AE-popup-hd, .AS-popup-hd {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.AE-popup-hd h2, .AS-popup-hd h2 {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    font-size: 32px;
+    margin-left: 10px;
+}
+
+#closeEventBtn, #closeSubjectBtn {
+    margin-left: auto;
+    background: none;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.addevent-popup, 
+.addsubject-popup {
+    overflow-y: auto;
+}
+
+.addevent-popup input, .addevent-popup label, 
+.addsubject-popup input, .addsubject-popup label,
+.addevent-popup select, .addsubject-popup select, .date-fields {
+
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    font-size: 19px;
+}
+
+
+
+.addevent-popup input, .addsubject-popup input, 
+.addevent-popup select, .addsubject-popup select {
+    width: 100%;
+    padding: 6px;
+    background-color: #FFFCF7;
+    border: 1px solid #E3DCD2;
+    letter-spacing: 0.03em;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.popup-final-actions button {
+
+    margin-right: 50px;
+    align-items: center;
+    border-radius: 7px;
+    border-color: #29221C;
+    background-color: #F5EFE6;
+    font-family: 'WorkSans', 'Times New Roman', serif;
+    padding: 5px 7px;
+    font-size: 15px;
+
+}
+
+.popup-final-actions button:hover {
+
+    cursor: pointer;
+    background-color: rgb(94, 73, 59);
+    color: #F5EFE6;
+
+}
+
+.date-fields {
+    display: flex;
+    gap: 10px;
+}
+
+.addevent-popup label, .addsubject-popup label {
+    padding: 25px 0 0 0;
+}
+
+
+
 
