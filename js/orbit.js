@@ -21,11 +21,22 @@ const radar = document.getElementById("radar");
 
 // will delete later
 const testEvents = [
-    { title: "Math homework", daysLeft: 1, weight: 2, color: "#BFA299" },
-    { title: "COMP 307 project", daysLeft: 3, weight: 5, color: "#624583" },
-    { title: "Study for exam", daysLeft: 6, weight: 3, color: "#747A73" },
-    { title: "Final essay", daysLeft: 12, weight: 4, color: "#8A6164" }
+    { title: "Math homework", deadline: "2026-12-01", weight: 2, color: "#BFA299" },
+    { title: "COMP 307 project", deadline: "2026-12-03", weight: 5, color: "#624583" },
+    { title: "Study for exam", deadline: "2026-12-06", weight: 3, color: "#747A73" },
+    { title: "Final essay", deadline: "2026-12-12", weight: 4, color: "#8A6164" }
 ];
+
+function daysUntil(deadline) {
+    const today = new Date();
+    today.setHours(0,0,0,0);
+
+    const duedate = new Date(deadline + "T00:00:00");
+
+    const millisecondsDiff = duedate - today;
+    const daysDiff = millisecondsDiff / (1000 * 60 * 60 * 24);
+    return Math.round(daysDiff);
+}
 
 function displayDot(task, index) {
     const dot = document.createElement("div");
@@ -36,13 +47,18 @@ function displayDot(task, index) {
     
     const taskinfo = document.createElement("span");
     taskinfo.className = "task-info";
-    taskinfo.textContent = task.title + " | Weight: " + task.weight;
+
+    taskinfo.textContent = task.title + " | Due: " + task.deadline + " | Weight: " + task.weight;
     dot.append(taskinfo);
 
     radar.appendChild(dot);
 
+    const daysLeft = daysUntil(task.deadline);
+
     //position
-    const distance = Math.min(task.daysLeft / currentView, 1) * 49;
+    const distance = daysLeft <= 0
+    ? 0
+    : Math.max(9, Math.min(daysLeft / currentView, 1) * 49);
     const angle = index * 137.5 * Math.PI / 180;
 
     const x = 50 + distance * Math.cos(angle);

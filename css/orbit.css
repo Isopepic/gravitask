@@ -91,14 +91,15 @@
     position: absolute;
     bottom: 100%;
     left: 50%;
-    font-size: 15px;
+    font-size: 12px;
     white-space: nowrap;
     background-color: #29221C;
     color: #F5EFE6;
-    padding 60px;
+    padding: 8px 12px;
     border-radius: 6px;
     margin: 9px;
     z-index: 10;
+    font-family: "Playfair Display", Georgia, serif;
 }
 
 .task-dot:hover {
