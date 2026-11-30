@@ -124,6 +124,7 @@ const eventForm = document.getElementById("addEventForm");
 const eventError = document.getElementById("eventError");
 
 eventForm.addEventListener("submit", function (event) { 
+    event.preventDefault();
 
     const duedate = validateDate(
         dayField.value,
@@ -201,7 +202,7 @@ subjectForm.addEventListener("submit", function (event) {
 function getSunday(date) {
     const sunday = new Date(date);
     const dayOfWeek = sunday.getDay();
-    sunday.setDate(sunday.getDate - dayOfWeek); //the date of this wek's sunday
+    sunday.setDate(sunday.getDate() - dayOfWeek); //the date of this wek's sunday
     sunday.setHours(0,0,0,0);
     return sunday;
 
@@ -209,16 +210,50 @@ function getSunday(date) {
 
 function addDays(date, numOfDays) {
     const endDate = new Date(date);
-    endDate.setDate(endDate.getDate + numOfDays);
+    endDate.setDate(endDate.getDate() + numOfDays);
     return endDate;
 }
+function generateWeeks() {
 
+    const weekNames = []
+    const firstSunday = getSunday(new Date());
+
+    for (let i=0; i<8; i++) {
+        if (i===0) {
+            weekNames.push("This Week");
+        } else if (i===1) {
+            weekNames.push("Next Week");
+        } else {
+            weekNames.push("In " + i + " weeks");
+        }
+
+        const startDate = addDays(firstSunday, i*7);
+        const endDate = addDays(startDate, 6);
+
+        // show it on page
+        const column = document.createElement("section");
+        column.className = "week-column";
+
+        const headingTxt = document.createElement("h2");
+        headingTxt.textContent = weekNames[i];
+
+        const dateRange = document.createElement("p");
+        dateRange.className = "week-dates";
+        dateRange.textContent = prettyDatePrint(startDate) + " - " + prettyDatePrint(endDate);
+
+        column.appendChild(headingTxt);
+        column.appendChild(dateRange); 
+        weeksContainer.appendChild(column);
+
+
+    }
+}
 
 function prettyDatePrint(date) {
-    const dupDate = new Date(date);
-    const prettyDate = "";
+    let dupDate = new Date(date);
+    let prettyDate = "";
 
-    switch(date.getMonth) {
+    switch(date.getMonth()) {
         case 0: 
             prettyDate+="Jan";
             break;
@@ -264,6 +299,8 @@ function prettyDatePrint(date) {
         
     }
 
-    prettyDate+=dupDate.getDate;
+    prettyDate+=" " + dupDate.getDate();
     return prettyDate;
 }
+
+generateWeeks();
