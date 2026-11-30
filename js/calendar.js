@@ -100,7 +100,7 @@ function validateDate(dayInput, monthInput, yearInput) {
     if (yearInput.trim() === "" && duedate < today) { /*if no yr but date is before,
                                                     we assume it's next year */
         year++;
-        duedate = makeDuedate(year);
+        duedate = makeDueDate(year); //#okay :/
     }
 
     if (duedate.getFullYear() !== year || duedate.getMonth() !== month - 1 || duedate.getDate() !== day) {
@@ -154,7 +154,7 @@ subjectForm.addEventListener("submit", function (event) {
     event.preventDefault();
     const subjectName = subjectTitle.value.trim();
 
-    const selectedColor = colorChecked().value;
+    const selectedColor = colorChecked();
 
     if (subjects.length >= 6) { //too many subjs
         subjectError.textContent = "You can only add up to 6 subjects.";
@@ -162,7 +162,7 @@ subjectForm.addEventListener("submit", function (event) {
     }
 
     for (const usedTuple of subjects) {
-        if (subjectName.toLowerCase() === usedTuple[0].toLowerCase()) {
+        if (subjectName === usedTuple.subjectName) {
             subjectError.textContent = "No duplicate subject allowed.";
             return;
         }
@@ -177,6 +177,19 @@ subjectForm.addEventListener("submit", function (event) {
     subjects.push(newSubject);
 
     //add subject to the add event
+    const option = document.createElement("option");
+
+    option.value = subjectName;
+    option.textContent = subjectName;
+
+    eventSubject.appendChild(option);
+
+    // reset errors & else
+    
+   subjectError.textContent = "";
+   subjectForm.reset();
+   subjectPopup.hidden = true;
+
 
 
 });
