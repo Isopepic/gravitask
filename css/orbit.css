@@ -86,4 +86,27 @@
     color: #F5EFE6;
 }
 
+.task-info {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    font-size: 15px;
+    white-space: nowrap;
+    background-color: #29221C;
+    color: #F5EFE6;
+    padding 60px;
+    border-radius: 6px;
+    margin: 9px;
+    z-index: 10;
+}
+
+.task-dot:hover {
+    scale: 1.15;
+}
+
+.task-dot:hover .task-info {
+    display: block;
+}
+
 

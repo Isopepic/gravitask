@@ -33,7 +33,12 @@ function displayDot(task, index) {
     dot.style.backgroundColor = task.color;
     dot.style.width = (10 + task.weight * 5) + "px";
     dot.style.height = dot.style.width;
-    dot.title = task.title;
+    
+    const taskinfo = document.createElement("span");
+    taskinfo.className = "task-info";
+    taskinfo.textContent = task.title + " | Weight: " + task.weight;
+    dot.append(taskinfo);
+
     radar.appendChild(dot);
 
     //position
