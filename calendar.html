@@ -28,12 +28,12 @@
 
                 <div>
                 <a href="orbit.html">Orbit</a>
-                <a href="schedule.html">Schedule</a>
+                <a href="calendar.html">Schedule</a>
                 </div>
                 
             </nav>
-            <div class="btn-and-lgout">
-                    <button type="button" class="add-event-button-hd"><span style="font-size:120%">+</span>   Add Event</button>
+                    <button type="button" class="add-event-button-hd" id="openSubjectBtn"><span style="font-size:120%">+</span>   Add Subject</button>
+                    <button type="button" class="add-event-button-hd" id="openEventBtn"><span style="font-size:120%">+</span>   Add Event</button>
                     <a href="index.html" class="logout-link">Logout</a>
             </div>
         
@@ -47,88 +47,171 @@
     <main class="schedpage">
 
         <h1>Weekly Schedule</h1>
-        <div class="weeks-div">
+        <div class="weeks-div" id="weeksContainer">
             
-            <section class="week-column">
-
-                <h2>This Week</h2>
-                <p class="weekdates">Dec 7 - Dec 13</p>
-
-
-                <div class="week-tasks">
-                    <!--Assignment Examples (will replace with real user's tasks)-->
-                    <div class="task-div">
-                        <span class="task-dot"><img src="images/dot1.png" alt="dot1" width="15px" height="15px"></span>
-                        <div>
-                            <strong>COMP 303 A1</strong>
-                            <p>Dec 8</p>
-                        </div>
-                    </div>
-
-                    <div class="task-div">
-                        <span class="task-dot"><img src="images/dot1.png" alt="dot2" width="15px" height="15px"></span>
-                        </div>
-                            <strong>COMP 302 A5</strong>
-                            <p>Dec 10</p>
-                        </div>
-                    </div>
-                </div>
-
-                <button type="button" class="add-event-button">+  Add Event</button>
-            </section>
-
-            <section class="week-column">
-
-            </section>
-
-        
-            <section class="week-column">
-                <h2>Next Week</h2>
-                <p class="week-dates">Dec 14 - Dec 20</p>
-
-                <div class="week-tasks">
-                    <div class="task-card">
-                        <span class="task-dot"></span>
-                        <div>
-                            <strong>COMP 552 Demo</strong>
-                            <p>Dec 16</p>
-                        </div>
-                    </div>
-                </div>
-
-                <button type="button" class="add-event-btn">
-                    + Add Event
-                </button>
-            </section>
-
-            <section class="week-column">
-                <h2>In 2 Weeks</h2>
-                <p class="week-dates">Dec 21 - Dec 27</p>
-
-                <div class="week-tasks"></div>
-
-                <button type="button" class="add-event-btn">
-                    + Add Event
-                </button>
-            </section>
-
-            <section class="week-column">
-                <h2>In 3 Weeks</h2>
-                <p class="week-dates">Dec 28 - Jan 3</p>
-
-                <div class="week-tasks"></div>
-
-                <button type="button" class="add-event-btn">
-                    + Add Event
-                </button>
-            </section>
+            <!--Weekly columns here-->
 
         </div>
 
 
     </main>
 
+    <div id="addEventPage" class="addevent-page" hidden>
+        <div class="addevent-popup">
 
+            <div class="AE-popup-hd">
+
+                <img src="images/calendar.png" alt="calendar" height="30px" width="30px">
+                <h2>Add Event</h2>
+                <button type="button" id="closeEventBtn">×</button>
+
+
+
+
+            </div>
+
+            <form id="addEventForm">
+
+                <label for="eventTitle">Title <span style="color: red">*</span></label><br>
+                <input type="text" id="eventTitle" maxlength="100" required><br><br>
+
+                
+                <label>Date <span style="color: red">*</span></label><br>
+                <div class="date-fields">
+
+                    <select id="province" name="province" required>
+                        <option value="" disabled selected>  Select a month  </option>
+                        <option value="jan">January</option>
+                        <option value="feb">February</option>
+                        <option value="mar">March</option>
+                        <option value="apr">April</option>
+                        <option value="may">May</option>
+                        <option value="jun">June</option>
+                        <option value="jul">July</option>
+                        <option value="aug">August</option>
+                        <option value="sep">September</option>
+                        <option value="oct">October</option>
+                        <option value="nov">November</option>
+                        <option value="dec">December</option>
+                    </select>
+                    <input type="text" id="dayField" maxlength="2" placeholder="DD" inputmode="numeric" required><br><br>
+                    <input type="text" id="yearField" maxlength="4" placeholder="AAAA" inputmode="numeric"><br><br>
+
+
+
+
+                </div>
+                <label for="eventWeight">Weight <span style="color: red">*</span></label><br>
+                    <select id="eventWeight" required>
+                        <option value="">Select weight</option>
+                        <option value="1">1 - Very low</option>
+                        <option value="2">2 - Low</option>
+                        <option value="3">3 - Medium</option>
+                        <option value="4">4 - High</option>
+                        <option value="5">5 - Very high</option>
+                    </select><br>
+
+                <label for="eventSubject">Subject <span style="color: red">*</span></label><br>
+                <select id="eventSubject" required>
+                    <option value="">Select subject</option>
+                </select>
+
+                <p id="eventError" role="alert"></p>
+
+                <div class="popup-final-actions">
+
+                    <button type="button" id="cancelEventBtn">Cancel</button>
+
+                    <button type="submit">Add Event</button>
+                </div>
+
+
+            
+            </form>
+
+
+            
+
+
+
+
+        </div>
+    </div>
+
+        <!-- Add subject popup-->
+    <div id="addSubjectPage" class="addsubject-page" hidden>
+        <div class="addsubject-popup">
+
+            <div class="AS-popup-hd">
+
+                <img src="images/books.png" alt="books" height="30px" width="30px">
+                <h2>Add Subject</h2>
+                <button type="button" id="closeSubjectBtn">×</button>
+
+
+
+
+            </div>
+
+            <form id="addSubjectForm">
+
+                <label for="subjectTitle">Title <span style="color: red">*</span></label><br>
+                <input type="text" id="subjectTitle" maxlength="100" required><br><br>
+
+                
+                
+                <label for="subjectColor">Choose a subject color <span style="color: red">*</span></label><br>
+                    <div class="color-options">
+
+                        <label class="color-swatch" style="background-color:#BFA299;" aria-label="1">
+                            <input type="radio" name="subjectColor" value="1" required>
+                        </label>
+                        <label class="color-swatch" style="background-color:#747A73;" aria-label="2">
+                            <input type="radio" name="subjectColor" value="2" required>
+                        </label>
+                        <label class="color-swatch" style="background-color:#8A6164;" aria-label="3">
+                            <input type="radio" name="subjectColor" value="3" required>
+                        </label>
+                        <label class="color-swatch" style="background-color:#B6AE91;" aria-label="4">
+                            <input type="radio" name="subjectColor" value="4" required>
+                        </label>
+                        <label class="color-swatch" style="background-color:#71675D;" aria-label="5">
+                            <input type="radio" name="subjectColor" value="5" required>
+                        </label>
+                        <label class="color-swatch" style="background-color:#624583;" aria-label="6">
+                            <input type="radio" name="subjectColor" value="6" required>
+                        </label>
+
+                    </div>
+
+                    
+                    <p id="subjectError" role="alert"></p>
+
+                    <div class="popup-final-actions">
+
+                        <button type="button" id="cancelSubjectBtn">Cancel</button>
+
+                        <button type="submit">Add Subject</button>
+                    </div>
+            
+            </form>
+
+
+
+
+
+
+
+        </div>
+
+  
+
+    </div>
+
+
+
+        <script src="js/api.js"></script>
+        <script src="js/calendar.js"></script>
     </body>
 
 
