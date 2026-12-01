@@ -1,4 +1,5 @@
 const viewButtons = document.querySelectorAll(".radar-views button");
+const ticket = sessionStorage.getItem("ticket");
 
 let currentView = 7;
 
@@ -37,7 +38,7 @@ const testEvents = [
     { name: "Final essay", deadline: "2026-12-12", weight: 4, color: "#8A6164" }
 ];
 
-let radarEvents = testEvents;
+let radarEvents = [];
 
 function daysUntil(deadline) {
     const today = new Date();
@@ -53,14 +54,14 @@ function daysUntil(deadline) {
 function displayDot(task, index) {
     const dot = document.createElement("div");
     dot.className = "task-dot";
-    dot.style.backgroundColor = task.color;
+    dot.style.backgroundColor = task.color || "#BFA299";
     dot.style.width = (10 + task.weight * 5) + "px";
     dot.style.height = dot.style.width;
     
     const taskinfo = document.createElement("span");
     taskinfo.className = "task-info";
 
-    taskinfo.textContent = task.name + " | Due: " + task.deadline + " | Weight: " + task.weight;
+    taskinfo.textContent = task.name + " | Due: " + prettyDatePrint(task.deadline) + " | Weight: " + task.weight;
     dot.append(taskinfo);
 
     radar.appendChild(dot);
@@ -68,9 +69,15 @@ function displayDot(task, index) {
     const daysLeft = daysUntil(task.deadline);
 
     //position
-    const distance = daysLeft <= 0
-    ? 0
-    : Math.max(9, Math.min(daysLeft / currentView, 1) * 49);
+    let distance;
+    
+
+        if (daysLeft <= 0) {
+            distance = 7;
+        } else {
+            distance = Math.max(9, Math.min(daysLeft / currentView, 1) * 49);
+        }
+    
     const angle = index * 137.5 * Math.PI / 180;
 
     const x = 50 + distance * Math.cos(angle);
@@ -80,7 +87,43 @@ function displayDot(task, index) {
     dot.style.top = y + "%";
 };
 
-refreshRadar();
+apiPost(
+    "api/events.php",
+    { ticket: ticket },
+
+    function(answer) {
+        console.log("Events for PHP: ", answer);
+        radarEvents = answer;
+        refreshRadar();
+    },
+
+    function(error) {
+        console.error("Could not load events:", error.message);
+    }
+
+)
 
 
 
+// remove later
+function addTestEvent() {
+    apiPost(
+        "api/event_add.php",
+        {
+            ticket: ticket,
+            type: "task",
+            name: "Test Math Exam",
+            description: "Testing database connection",
+            deadline: "2026-12-10 23:59:00",
+            weight: 5
+        },
+
+        function(answer) {
+            console.log("Event saved!", answer);
+        },
+
+        function(error) {
+            console.error("Could not save event:", error.message);
+        }
+    );
+}
