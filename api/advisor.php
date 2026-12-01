@@ -4,10 +4,19 @@ require_once 'util.php';
 require_once 'auth.php';
 require_once 'db.php';
 
+// One file per user: its time is the last question, its content the last answer.
+function advisorFile($userId) {
+    return sys_get_temp_dir() . '/gravitask_advisor_' . $userId;
+}
 function rateLimitOk($userId) {
-    $file = sys_get_temp_dir() . '/gravitask_advisor_' . $userId;
+    $file = advisorFile($userId);
     if (file_exists($file) && time() - filemtime($file) < 60) return false;
     touch($file); return true;
+}
+// Keeps the answer for the rest of the minute, then sends it.
+function sendAdvice($userId, $advice) {
+    file_put_contents(advisorFile($userId), $advice);
+    jsonOut(['advice' => $advice, 'retryIn' => 60]);
 }
 function buildPrompt($events) {
     $list = [];
@@ -42,14 +51,19 @@ function fallbackTip($events) {
 
 $userId = requireUser();
 if (!rateLimitOk($userId)) {
-    jsonError('wait a minute before asking again', 429);
+    $file = advisorFile($userId);
+    $previous = file_get_contents($file);
+    if (!$previous) {
+        jsonError('wait a minute before asking again', 429);
+    }
+    jsonOut(['advice' => $previous, 'retryIn' => 60 - (time() - filemtime($file))]);
 }
 $events = listEvents($userId);
 if (!$events) {
-    jsonOut(['advice' => fallbackTip($events)]);
+    sendAdvice($userId, fallbackTip($events));
 }
 $advice = askLLM(buildPrompt($events));
 if (!$advice) {
     $advice = fallbackTip($events);
 }
-jsonOut(['advice' => $advice]);
+sendAdvice($userId, $advice);

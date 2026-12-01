@@ -112,4 +112,24 @@
     display: block;
 }
 
+/* The advisor button, matching the radar's view buttons. */
+.advisor button {
+    background: transparent;
+    border: 1px solid #71675D;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.advisor button:hover {
+    background-color: #786a5b;
+    color: #F5EFE6;
+}
+
+.advisor button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
 

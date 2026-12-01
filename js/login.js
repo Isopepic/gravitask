@@ -18,7 +18,7 @@ loginForm.addEventListener("submit", function(event) {
 
         function(answer) {
 
-            sessionStorage.setItem("ticket", answer.ticket);
+            localStorage.setItem("ticket", answer.ticket);
             window.location.href = "orbit.html";
 
 
