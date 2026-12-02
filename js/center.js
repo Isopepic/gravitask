@@ -11,9 +11,10 @@ function startCenterWatch() {
                     return;
                 }
                 shownIds.add(event.id);
-                if (event.type === 'happening') {
+                if (event.type == 'happening') {
                     showReminder(event);
-                } else {
+                }
+                else {
                     showTaskAlert(event);
                 }
             });
@@ -22,83 +23,76 @@ function startCenterWatch() {
         });
     }
 
-    check();
-    setInterval(check, 30000);
+    check(); setInterval(check, 30000);
 }
 
 function findDue(events, now) {
     return events.filter(function (event) {
         const deadline = new Date(event.deadline.replace(' ', 'T'));
-        return deadline <= now;
+        if (deadline <= now) return true;
     });
 }
 
 function showReminder(event) {
-    const popup = document.createElement('div');
-    popup.className = 'popup';
-    popup.textContent = "It's today: " + event.name;
-
+    const div = document.createElement('div');
+    div.className = 'popup';
+    div.textContent = "Today you have:"+event.name;
     const button = document.createElement('button');
     button.textContent = 'OK';
     button.addEventListener('click', function () {
-        popup.remove();
+        div.remove();
     });
-
-    popup.appendChild(button);
-    document.body.appendChild(popup);
+    
+     div.appendChild(button);
+     document.body.appendChild(div);
+    
 }
 
 function showTaskAlert(event) {
-    const popup = document.createElement('div');
-    popup.className = 'popup';
-    popup.textContent = "Time's up: " + event.name;
-
-    const done = document.createElement('button');
-    done.textContent = 'Done!';
-    done.addEventListener('click', function () {
+    const div = document.createElement('div');
+    div.className = 'popup';
+    div.textContent = "Time's up: " + event.name;
+    const donebtn = document.createElement('button');
+    donebtn.textContent = 'Done!';
+    donebtn.addEventListener('click', function () {
         sendResolve(event.id, 'done');
-        popup.remove();
-    });
-
-    const drop = document.createElement('button');
-    drop.textContent = 'Drop it?';
-    drop.addEventListener('click', function () {
+        div.remove();
+    })
+    const dropitbtn = document.createElement('button');
+    dropitbtn.textContent = 'Drop it?';
+    dropitbtn.addEventListener('click', function () {
         sendResolve(event.id, 'drop');
-        popup.remove();
-    });
-
-    const dateInput = document.createElement('input');
-    dateInput.type = 'date';
-
-    const postpone = document.createElement('button');
-    postpone.textContent = 'Postpone it?';
-    postpone.addEventListener('click', function () {
-        if (!dateInput.value) {
-            dateInput.focus();
+        div.remove();
+    })
+    const date = document.createElement('input');
+    date.type = 'date';
+    const postponeit = document.createElement('button');
+    postponeit.textContent = 'Postpone it?';
+    postponeit.addEventListener('click', function () {
+        if (date.value == '') {
+            date.focus();
             return;
         }
-        sendResolve(event.id, 'postpone', dateInput.value);
-        popup.remove();
-    });
-
-    popup.append(done, drop, dateInput, postpone);
-    document.body.appendChild(popup);
+        sendResolve(event.id, 'postpone', date.value);
+        div.remove();
+    })
+    div.append(donebtn, dropitbtn, date, postponeit);
+    document.body.appendChild(div);
 }
 
 function sendResolve(id, action, newDeadline) {
     const ticket = localStorage.getItem('ticket');
-    const data = { ticket: ticket, id: id, action: action };
+    const data = { ticket:ticket, id:id, action:action };
     if (newDeadline) {
         data.newDeadline = newDeadline;
     }
-
     apiPost('api/resolve.php', data, function () {
         shownIds.delete(id);
         loadCook();
         apiPost('api/events.php', { ticket: ticket }, function (events) {
-            radarEvents = events;
-            refreshRadar();
-        }, function (error) {
+            radarEvents = events; refreshRadar();
+        } ,
+        function (error) {
             console.error(error);
         });
     }, function (error) {

@@ -10,30 +10,37 @@ function loadBands() {
 }
 
 function bandFor($hoursLeft, $bands) {
-    foreach ($bands['scales'] as $scale) {
+    foreach ($bands['scales']  as $scale) {
         if ($hoursLeft <= $scale['rangeHours']) {
             return $scale;
         }
     }
-    return null;
-}
+    return null;}
 
 function cookScore($events, $bands) {
     $score = 0;
     foreach ($events as $e) {
-        $hoursLeft = (strtotime($e['deadline']) - time()) / 3600;
-        $scale = bandFor($hoursLeft, $bands);
-        $coef = $scale ? $scale['coef'] : $bands['farCoef'];
-        $score += $e['weight'] * $coef;
+        $hoursLeft = (strtotime($e['deadline'])-time())/3600;
+        $band = bandFor($hoursLeft, $bands);
+        if ($band) {
+            $coef = $band['coef'];
+        }
+        else {
+           $coef = $bands['farCoef'];
+        }
+        $score += $e['weight']*$coef;
     }
     return $score;
 }
 
 function faceFor($score) {
-    if ($score < 20) return 0;
-    if ($score < 50) return 1;
-    if ($score < 90) return 2;
-    return 3;
+    if ($score < 20) 
+        {return 0;}
+    if ($score < 50) 
+        {return 1;}
+    if ($score < 90) 
+        {return 2;}
+    else return 3;
 }
 
 $userId = requireUser();

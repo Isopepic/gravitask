@@ -13,7 +13,6 @@ if (!$id || !$action) {
 if (!getEvent($userId, $id)) {
     jsonError('event not found', 404);
 }
-
 if ($action == 'done') {
     setStatus($userId, $id, 'done');
     jsonOut(['ok' => true]);
@@ -30,7 +29,6 @@ if ($action == 'postpone') {
     if (strlen($newDeadline) == 10) {
         $newDeadline .= ' 23:59:00';
     }
-    
     $e = getEvent($userId, $id);
     $e['deadline'] = $newDeadline;
     $check = validateEvent($e);
