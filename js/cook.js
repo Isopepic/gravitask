@@ -29,7 +29,7 @@ function drawFace(face) {
 const GAUGE_MAX = 120;
 const COOK_LEVELS = [
     { from: 0, to: 20, color: '#6a9f6a', comment: 'Chilling' },
-    { from: 20, to: 50, color: '#e0b84c', comment: 'Warming up' },
+    { from: 20, to: 50, color: '#e0b84c', comment: 'Simmering' },
     { from: 50, to: 90, color: '#dd8243', comment: 'Getting cooked' },
     { from: 90, to: GAUGE_MAX, color: '#b8453a', comment: 'Fully cooked' }
 ];
