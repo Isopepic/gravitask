@@ -30,8 +30,13 @@ if ($action == 'postpone') {
     if (strlen($newDeadline) == 10) {
         $newDeadline .= ' 23:59:00';
     }
+    
     $e = getEvent($userId, $id);
     $e['deadline'] = $newDeadline;
+    $check = validateEvent($e);
+    if (is_string($check)){
+        jsonError($check, 400);
+    }
     $moved = updateEvent($userId, $id, $e);
     jsonOut(['ok' => true, 'event' => $moved]);
 }
