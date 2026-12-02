@@ -20,6 +20,7 @@ Not hand written (written with an LLM, Claude), Ismaël's part
 - js/session.js
 - js/calendar.js: loading saved events, Delete button
 - css/style.css: .delete-btn
+- js/orbit.js: dot placement using orbitmath.js
 Use of LLMs for some debugging
 
 External API: Google Gemini. Libraries: none.

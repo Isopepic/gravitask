@@ -58,7 +58,7 @@ function displayDot(task, index) {
     ? colors[Number(subject.subjectColor) - 1]
     : "#BFA299";
     //  
-    dot.style.width = (10 + task.weight * 5) + "px";
+    dot.style.width = sizeFor(task.weight, task.deadline) + "px"; // orbitmath.js
     dot.style.height = dot.style.width;
     
     const taskinfo = document.createElement("span");
@@ -69,27 +69,22 @@ function displayDot(task, index) {
 
     radar.appendChild(dot);
 
-    const daysLeft = daysUntil(task.deadline);
+    // Position from orbitmath.js. Wiring written with an LLM (Claude) for Ismaël.
+    // each view button has its own scale in shared/bands.json
+    const scale = bands.scales[[1, 7, 60, 180].indexOf(currentView)];
+    // radiusFor gives 0 to 450, the radar goes from the middle (0%) to the edge (49%)
+    const distance = Math.max(radiusFor(task.deadline, new Date(), scale) / 450 * 49, 7);
+    const point = polarToXY(distance, angleFor(task.id));
 
-    //position
-    let distance;
-    
-
-        if (daysLeft <= 0) {
-            distance = 7;
-        } else {
-            distance = Math.max(9, Math.min(daysLeft / currentView, 1) * 49);
-        }
-    
-    const angle = index * 137.5 * Math.PI / 180;
-
-    const x = 50 + distance * Math.cos(angle);
-    const y = 50 + distance * Math.sin(angle);
+    const x = 50 + point.x;
+    const y = 50 + point.y;
 
     dot.style.left = x + "%";
     dot.style.top = y + "%";
 };
 
+// the scales must be loaded before the dots can be drawn
+loadBands().then(function () {
 apiPost(
     "api/events.php",
     { ticket: ticket },
@@ -104,5 +99,5 @@ apiPost(
         console.error("Could not load events:", error.message);
     }
 
-)
-
+);
+});
