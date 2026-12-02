@@ -154,7 +154,7 @@ eventForm.addEventListener("submit", function (event) {
     apiPost (
         "api/event_add.php",
         {
-            ticket: sessionStorage.getItem("ticket"),
+            ticket: localStorage.getItem("ticket"),
             type: "task",
             name: newEvent.title,
             description: "",
