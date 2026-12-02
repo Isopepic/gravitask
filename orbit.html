@@ -15,7 +15,7 @@
 
 
 </head>
-<body>
+<body data-private>
 
     <header class="loggedin-navbar">
         <a href="index.html" class="brand">
@@ -80,7 +80,9 @@
             </section>
             <section class="advisor">
                 <h2>AI Advisor</h2>
-                <p id="advisorMessage">Your study advice will appear here.</p>
+                <p id="advisor-text">Your study advice will appear here.</p>
+                <p id="advisor-wait"></p>
+                <button type="button" id="advisor-button">Ask the advisor</button>
             </section>
 
         </aside>
@@ -96,6 +98,8 @@
 
 
         <script src="js/api.js"></script>
+        <script src="js/session.js"></script>
+        <script src="js/advisor.js"></script>
         <script src="js/orbit.js"></script>
     </body>
 
