@@ -14,12 +14,13 @@ const cancelEventBtn = document.getElementById("cancelEventBtn");
 const closeSubjectBtn = document.getElementById("closeSubjectBtn");
 const cancelSubjectBtn = document.getElementById("cancelSubjectBtn");
 
-const subjects = [];
+const subjects = JSON.parse(localStorage.getItem("subjects") || "[]");
 const events = [];
 
 const subjectForm = document.getElementById("addSubjectForm");
 const subjectTitle = document.getElementById("subjectTitle");
 const subjectError = document.getElementById("subjectError");
+
 
 const eventSubject = document.getElementById("eventSubject");
 
@@ -148,11 +149,36 @@ eventForm.addEventListener("submit", function (event) {
         weight: Number(document.getElementById("eventWeight").value)
     };
 
-    events.push(newEvent);
-    displayEvent(newEvent);
 
-    eventForm.reset();
-    eventPopup.hidden = true;
+    const deadline = duedate.toLocaleDateString("en-CA") + " 23:59:00";
+    apiPost (
+        "api/event_add.php",
+        {
+            ticket: sessionStorage.getItem("ticket"),
+            type: "task",
+            name: newEvent.title,
+            description: "",
+            section: newEvent.subject,
+            deadline: deadline,
+            weight: newEvent.weight
+        },
+
+        function(answer) {
+            events.push(newEvent);
+            displayEvent(newEvent);
+
+            eventForm.reset();
+            eventPopup.hidden = true;
+        },
+
+        function(error) {
+            eventError.textContent = error.message;
+        }
+
+    );
+
+
+
 
 
 
@@ -195,6 +221,7 @@ subjectForm.addEventListener("submit", function (event) {
     };
 
     subjects.push(newSubject);
+    localStorage.setItem("subjects", JSON.stringify(subjects));
 
     //add subject to the add event
     const option = document.createElement("option");
@@ -412,5 +439,7 @@ function displayEvent(eventData) {
 
 
 generateWeeks();
+
+
 
 

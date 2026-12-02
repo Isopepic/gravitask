@@ -64,7 +64,7 @@ function listEvents($userId, $from=null, $to=null) {
         return run($sql, "iss", [$userId, $from, $to]);} 
     else 
     {
-        $sql = "SELECT id, type, name, description, deadline, weight FROM events
+        $sql = "SELECT id, type, name, description, section, deadline, weight FROM events
                 WHERE user_id = ? AND status = 'open'
                 ORDER BY deadline ASC";
         return run($sql, "i", [$userId]);
@@ -72,20 +72,20 @@ function listEvents($userId, $from=null, $to=null) {
 }
 
 function getEvent($userId, $id) {
-    $sql = "SELECT id, type, name, description, deadline, weight FROM events WHERE id = ? AND user_id = ?";
+    $sql = "SELECT id, type, name, description, section, deadline, weight FROM events WHERE id = ? AND user_id = ?";
     $rows = run($sql, "ii", [$id, $userId]);
     return $rows ? $rows[0] : null;
 }
 
 function addEvent($userId, $event) {
-    $sql = "INSERT INTO events (user_id, type, name, description, deadline, weight) VALUES (?, ?, ?, ?, ?, ?)";
-    $id = run($sql, "issssi", [$userId, $event['type'], $event['name'], $event['description'], $event['deadline'], $event['weight']]);
+    $sql = "INSERT INTO events (user_id, type, name, description, section, deadline, weight) VALUES (?, ?, ?, ?, ?, ?, ?)";
+    $id = run($sql, "isssssi", [$userId, $event['type'], $event['name'], $event['description'], $event['section'], $event['deadline'], $event['weight']]);
     return getEvent($userId, $id);
 }
 
 function updateEvent($userId, $id, $fields) {
-    $sql = "UPDATE events SET type = ?, name = ?, description = ?, deadline = ?, weight = ? WHERE id = ? AND user_id = ?";
-    run($sql, "ssssiii", [$fields['type'], $fields['name'], $fields['description'], $fields['deadline'], $fields['weight'], $id, $userId]);
+    $sql = "UPDATE events SET type = ?, name = ?, description = ?, section = ?, deadline = ?, weight = ? WHERE id = ? AND user_id = ?";
+    run($sql, "ssssiii", [$fields['type'], $fields['name'], $fields['description'], $fields['section'], $fields['deadline'], $fields['weight'], $id, $userId]);
     return getEvent($userId, $id);
 }
 
@@ -132,6 +132,7 @@ function validateEvent($data) {
     'type'        => $type,
     'name'        => $name,
     'description' => trim($data['description'] ?? ''),
+    'section' => trim($data['section'] ?? ''),
     'deadline'    => $deadline,
     'weight'      => $weight,
   ];

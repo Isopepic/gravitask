@@ -11,8 +11,10 @@ $event = validateEvent([
     'type' => field('type'),
     'name' => field('name'),
     'description' => field('description'),
+    'section' => field('section'),
     'deadline' => field('deadline'),
     'weight' => field('weight')
+    
 ]);
 
 if (is_string($event)) {

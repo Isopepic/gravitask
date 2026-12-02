@@ -3,6 +3,8 @@ const ticket = sessionStorage.getItem("ticket");
 
 let currentView = 7;
 
+
+
 function refreshRadar() {
     document.querySelectorAll(".task-dot").forEach(function (dot) {
         dot.remove();
@@ -30,13 +32,7 @@ document.querySelector('.radar-views button[data-days="7"]').classList.add("acti
 
 const radar = document.getElementById("radar");
 
-// will delete later
-const testEvents = [
-    { name: "Math homework", deadline: "2026-12-01", weight: 2, color: "#BFA299" },
-    { name: "COMP 307 project", deadline: "2026-12-03", weight: 5, color: "#624583" },
-    { name: "Study for exam", deadline: "2026-12-06", weight: 3, color: "#747A73" },
-    { name: "Final essay", deadline: "2026-12-12", weight: 4, color: "#8A6164" }
-];
+
 
 let radarEvents = [];
 
@@ -54,14 +50,21 @@ function daysUntil(deadline) {
 function displayDot(task, index) {
     const dot = document.createElement("div");
     dot.className = "task-dot";
-    dot.style.backgroundColor = task.color || "#BFA299";
+    //color
+    const subject = subjects.find(s => s.subjectName === task.section);
+    const colors = ["#BFA299", "#747A73", "#8A6164", "#B6AE91", "#71675D", "#624583"];
+    
+    dot.style.backgroundColor = subject
+    ? colors[Number(subject.subjectColor) - 1]
+    : "#BFA299";
+    //  
     dot.style.width = (10 + task.weight * 5) + "px";
     dot.style.height = dot.style.width;
     
     const taskinfo = document.createElement("span");
     taskinfo.className = "task-info";
 
-    taskinfo.textContent = task.name + " | Due: " + prettyDatePrint(task.deadline) + " | Weight: " + task.weight;
+    taskinfo.textContent = task.name + " | Due: " + task.deadline.slice(0,10) + " | Weight: " + task.weight;
     dot.append(taskinfo);
 
     radar.appendChild(dot);
@@ -103,27 +106,3 @@ apiPost(
 
 )
 
-
-
-// remove later
-function addTestEvent() {
-    apiPost(
-        "api/event_add.php",
-        {
-            ticket: ticket,
-            type: "task",
-            name: "Test Math Exam",
-            description: "Testing database connection",
-            deadline: "2026-12-10 23:59:00",
-            weight: 5
-        },
-
-        function(answer) {
-            console.log("Event saved!", answer);
-        },
-
-        function(error) {
-            console.error("Could not save event:", error.message);
-        }
-    );
-}
