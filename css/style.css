@@ -549,3 +549,21 @@ body {
     color: green;
     font-weight: 500;
 }
+
+/*delete button*/
+.delete-btn {
+    margin-top: 6px;
+    padding: 4px 10px;
+    border: 1px solid #29221C;
+    border-radius: 7px;
+    background-color: transparent;
+    color: #29221C;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background-color: rgb(94, 73, 59);
+    color: #F5EFE6;
+}

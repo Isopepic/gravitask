@@ -436,6 +436,7 @@ function displayEvent(eventData) {
 
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "Delete";
+    deleteBtn.className = "delete-btn";
     deleteBtn.addEventListener("click", function () {
         apiPost("api/event_delete.php", { ticket: localStorage.getItem("ticket"), id: eventData.id },
             function () {
