@@ -1,5 +1,5 @@
 const viewButtons = document.querySelectorAll(".radar-views button");
-const ticket = sessionStorage.getItem("ticket");
+const ticket = localStorage.getItem("ticket");
 
 let currentView = 7;
 
@@ -51,7 +51,7 @@ function displayDot(task, index) {
     const dot = document.createElement("div");
     dot.className = "task-dot";
     //color
-    const subject = subjects.find(s => s.subjectName === task.section);
+    const subject = JSON.parse(localStorage.getItem("subjects") || "[]").find(s => s.subjectName === task.section);
     const colors = ["#BFA299", "#747A73", "#8A6164", "#B6AE91", "#71675D", "#624583"];
     
     dot.style.backgroundColor = subject
