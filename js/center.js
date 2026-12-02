@@ -95,7 +95,10 @@ function sendResolve(id, action, newDeadline) {
     apiPost('api/resolve.php', data, function () {
         shownIds.delete(id);
         loadCook();
-        apiPost('api/events.php', { ticket: ticket }, drawOrbit, function (error) {
+        apiPost('api/events.php', { ticket: ticket }, function (events) {
+            radarEvents = events;
+            refreshRadar();
+        }, function (error) {
             console.error(error);
         });
     }, function (error) {

@@ -12,7 +12,13 @@ function loadCook() {
 
 
 function showCook(score, face) {
-    const obj = document.getElementById('cook-score');
+    const obj = document.getElementById('cookometerMessage');
     obj.textContent = Math.round(score);
+
     drawFace(face);
 }
+
+function drawFace(face) {
+      const faces = ['😎','😁','🫣','🫠'];
+      document.getElementById('cookometerEmojis').innerHTML = faces[face];
+  }
