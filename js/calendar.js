@@ -164,6 +164,7 @@ eventForm.addEventListener("submit", function (event) {
         },
 
         function(answer) {
+            newEvent.id = answer.id;
             events.push(newEvent);
             displayEvent(newEvent);
 
@@ -433,20 +434,28 @@ function displayEvent(eventData) {
     card.appendChild(title);
     card.appendChild(deadline);
 
-
-
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+    deleteBtn.addEventListener("click", function () {
+        apiPost("api/event_delete.php", { ticket: localStorage.getItem("ticket"), id: eventData.id },
+            function () {
+                card.remove();
+            },
+            function (error) {
+                console.error(error.message);
+            }
+        );
+    });
+    card.appendChild(deleteBtn);
 }
 
 
 generateWeeks();
-
-// Shows the saved events when the page opens.
-// Written with an LLM (Claude) for Ismaël.
 apiPost("api/events.php", { ticket: localStorage.getItem("ticket") },
     function (saved) {
         saved.forEach(function (row) {
-            // the database names things differently than the calendar does
             const oldEvent = {
+                id: row.id,
                 title: row.name,
                 subject: row.section,
                 weight: Math.min(Number(row.weight), 5),
