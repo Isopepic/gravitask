@@ -440,6 +440,23 @@ function displayEvent(eventData) {
 
 generateWeeks();
 
-
-
-
+// Shows the saved events when the page opens.
+// Written with an LLM (Claude) for Ismaël.
+apiPost("api/events.php", { ticket: localStorage.getItem("ticket") },
+    function (saved) {
+        saved.forEach(function (row) {
+            // the database names things differently than the calendar does
+            const oldEvent = {
+                title: row.name,
+                subject: row.section,
+                weight: Math.min(Number(row.weight), 5),
+                deadline: new Date(row.deadline.replace(" ", "T"))
+            };
+            events.push(oldEvent);
+            displayEvent(oldEvent);
+        });
+    },
+    function (error) {
+        console.error(error.message);
+    }
+);
