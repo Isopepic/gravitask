@@ -545,3 +545,7 @@ body {
     flex-shrink: 0;
 }
 
+.success-message {
+    color: green;
+    font-weight: 500;
+}

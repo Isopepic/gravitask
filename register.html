@@ -50,7 +50,7 @@
 
                 <img src="images/lock.png" alt="lock.png" height="20px" width="20px">
                 <label for="password">Password</label><br>
-                <input type="text" id="pwd" name="password" placeholder="Enter your password"
+                <input type="password" id="pwd" name="password" placeholder="Enter your password"
                 autocomplete="username" required><br><br>
 
                 <img src="images/lock.png" alt="lock.png" height="20px" width="20px">
@@ -59,6 +59,8 @@
                 autocomplete="username" required>
 
                 <p id="passwordMismatch" role="alert"></p>
+
+                <p id="registerSuccess" class="success-message" role="status"></p>
 
                 <button type="submit" class="auth-submit">Register →</button>
             </form>

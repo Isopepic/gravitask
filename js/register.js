@@ -24,8 +24,16 @@ registerForm.addEventListener("submit", function(event) {
         {username: username, password: password},
 
         function(answer) {
+            localStorage.setItem("ticket", answer.ticket);
 
-            window.location.href = "login.html";
+            passwordMismatch.textContent = "";
+            document.getElementById("registerSuccess").textContent = "Registration successful!";
+
+            setTimeout(function() {
+                window.location.href = "login.html";
+            }, 2000);
+
+
 
 
         },
