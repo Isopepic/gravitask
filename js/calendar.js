@@ -434,6 +434,7 @@ function displayEvent(eventData) {
     card.appendChild(title);
     card.appendChild(deadline);
 
+    // Delete button: written with an LLM (Claude).
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "Delete";
     deleteBtn.className = "delete-btn";
@@ -452,6 +453,7 @@ function displayEvent(eventData) {
 
 
 generateWeeks();
+// Loading saved events: written with an LLM (Claude).
 apiPost("api/events.php", { ticket: localStorage.getItem("ticket") },
     function (saved) {
         saved.forEach(function (row) {
