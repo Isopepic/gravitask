@@ -313,7 +313,7 @@ function generateWeeks() {
     const weekNames = []
     const firstSunday = getSunday(new Date());
 
-    for (let i=0; i<8; i++) {
+    for (let i=0; i<26; i++) {
         if (i===0) {
             weekNames.push("This Week");
         } else if (i===1) {
@@ -401,7 +401,7 @@ function prettyDatePrint(date) {
 function findEventWeek(deadline) {
     const firstSunday = getSunday(new Date());
 
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 26; i++) {
         const start = addDays(firstSunday, i * 7);
         const end = addDays(start, 7);
 
