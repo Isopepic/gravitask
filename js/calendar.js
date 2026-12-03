@@ -1,4 +1,8 @@
 /* Author : Norah */
+/* Modified by : Mauricio Letort - Edit button and edit form (updates an event with
+   api/event_update.php), task/happening type choice, and saved subjects kept in the
+   subject list after a refresh. Each part is marked "Mauricio fix" below.
+   Written with an LLM (Claude). */
 
 
 /* all html elmts */
@@ -27,6 +31,7 @@ const eventSubject = document.getElementById("eventSubject");
 const weeksContainer = document.getElementById("weeksContainer");
 
 // event buttons
+/* Mauricio fix : edit events + keep subjects after a refresh */
 // the event being edited, or null when the popup adds a new event
 let editingEvent = null;
 
@@ -37,17 +42,21 @@ subjects.forEach(function (savedSubject) {
     option.textContent = savedSubject.subjectName;
     eventSubject.appendChild(option);
 });
+/* */
 
 // event buttons
 openEventBtn.addEventListener("click", function () {
+    /* Mauricio fix : edit events */
     editingEvent = null;
     eventForm.reset();
     eventError.textContent = "";
     eventPopup.querySelector("h2").textContent = "Add Event";
     eventForm.querySelector("button[type=submit]").textContent = "Add Event";
+    /* */
     eventPopup.hidden = false;
 });
 
+/* Mauricio fix : edit events */
 // opens the same popup, filled with an event's values, to edit it
 function openEditForm(eventData) {
     editingEvent = eventData;
@@ -63,6 +72,7 @@ function openEditForm(eventData) {
     eventForm.querySelector("button[type=submit]").textContent = "Save Changes";
     eventPopup.hidden = false;
 }
+/* */
 
 
 closeEventBtn.addEventListener("click", function () {
@@ -177,7 +187,9 @@ eventForm.addEventListener("submit", function (event) {
 
         const newEvent = {
         title: document.getElementById("eventTitle").value,
+        /* Mauricio fix : event type choice */
         type: document.getElementById("eventType").value,
+        /* */
         deadline: duedate,
         subject: eventSubject.value,
         weight: Number(document.getElementById("eventWeight").value)
@@ -186,6 +198,7 @@ eventForm.addEventListener("submit", function (event) {
 
     const deadline = duedate.toLocaleDateString("en-CA") + " 23:59:00";
 
+    /* Mauricio fix : edit events (add or update) */
     const data = {
         ticket: localStorage.getItem("ticket"),
         type: newEvent.type,
@@ -202,6 +215,7 @@ eventForm.addEventListener("submit", function (event) {
     } else {
         data.description = "";
     }
+    /* */
 
     apiPost (
         url,
@@ -210,10 +224,12 @@ eventForm.addEventListener("submit", function (event) {
         function(answer) {
             newEvent.id = answer.id;
 
+            /* Mauricio fix : edit events */
             if (editingEvent !== null) {
                 editingEvent.card.remove();
                 editingEvent = null;
             }
+            /* */
 
             events.push(newEvent);
             displayEvent(newEvent);
@@ -501,6 +517,7 @@ function displayEvent(eventData) {
     
         card.appendChild(deleteBtn);
 
+    /* Mauricio fix : edit button */
     eventData.card = card;
     const editBtn = document.createElement("button");
     editBtn.textContent = "Edit";
@@ -509,6 +526,7 @@ function displayEvent(eventData) {
         openEditForm(eventData);
     });
     card.appendChild(editBtn);
+    /* */
 }
 
 
@@ -520,7 +538,9 @@ apiPost("api/events.php", { ticket: localStorage.getItem("ticket") },
             const oldEvent = {
                 id: row.id,
                 title: row.name,
+                /* Mauricio fix : event type */
                 type: row.type,
+                /* */
                 subject: row.section,
                 weight: Math.min(Number(row.weight), 5),
                 deadline: new Date(row.deadline.replace(" ", "T"))

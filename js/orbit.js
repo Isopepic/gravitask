@@ -1,3 +1,7 @@
+/* Author : Norah */
+/* Modified by : Mauricio Letort - click a satellite to keep its card open
+   (marked "Mauricio fix" below).*/
+
 const viewButtons = document.querySelectorAll(".radar-views button");
 const ticket = localStorage.getItem("ticket");
 const subjects = JSON.parse(localStorage.getItem("subjects_" + localStorage.getItem("username")) || "[]");
@@ -66,9 +70,11 @@ function displayDot(task, index) {
 
     taskinfo.textContent = task.name + " | Due: " + task.deadline.slice(0,10) + " | Weight: " + task.weight;
     dot.append(taskinfo);
+    /* Mauricio fix : click a satellite to open its card */
     dot.addEventListener("click", function () {
         dot.classList.toggle("open");
     });
+    /* */
     radar.appendChild(dot);
 
     // Position from orbitmath.js. Wiring written with an LLM (Claude) for Ismaël.

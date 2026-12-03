@@ -10,7 +10,7 @@ Ismaël [261223852]: api/advisor.php, auth.php, cook.php, login.php,
   center.js, cook.js, orbitmath.js
 Norah Njonjo [ID]: HTML pages, css/, js/api.js, calendar.js,
   login.js, register.js, orbit.js
-Mauricio Letort [ID]: api/db.php, event_add/delete/update.php,
+Mauricio Letort [261095855]: api/db.php, event_add/delete/update.php,
   events.php, sql/schema.sql
 
 Not hand written (written with an LLM, Claude), Ismaël's part

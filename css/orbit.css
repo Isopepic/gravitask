@@ -1,4 +1,5 @@
 /* Author : Norah */
+/* Modified by : Mauricio Letort - .task-dot.open keeps a card open after a click.*/
 
 .orbit-page{
     display: grid;
@@ -108,10 +109,12 @@
     scale: 1.15;
 }
 
+/* Mauricio fix : keep the card open after a click */
 .task-dot:hover .task-info,
 .task-dot.open .task-info {
     display: block;
 }
+/* */
 
 /* The advisor button, matching the radar's view buttons. */
 .advisor button {

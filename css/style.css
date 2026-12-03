@@ -1,4 +1,5 @@
 /* Author : Norah */
+/* Modified by : Mauricio Letort - .success-message (registration success). */
 
 
 * {
@@ -545,10 +546,12 @@ body {
     flex-shrink: 0;
 }
 
+/* Mauricio fix : registration success message */
 .success-message {
     color: green;
     font-weight: 500;
 }
+/* */
 
 /*delete button*/
 /* .delete-btn: written with an LLM (Claude). */

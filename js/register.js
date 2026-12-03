@@ -1,4 +1,5 @@
 /* Author : Norah */
+/* Modified by : Mauricio Letort - registration success message before going to login. */
 
 const registerForm = document.getElementById("registerForm");
 const passwordMismatch = document.getElementById("passwordMismatch");
@@ -29,12 +30,14 @@ registerForm.addEventListener("submit", function(event) {
             localStorage.setItem("username", username);
             /* */
 
+            /* Mauricio fix : registration success message */
             passwordMismatch.textContent = "";
             document.getElementById("registerSuccess").textContent = "Registration successful!";
 
             setTimeout(function() {
                 window.location.href = "login.html";
             }, 2000);
+            /* */
 
 
 
