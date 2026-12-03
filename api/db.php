@@ -110,10 +110,10 @@ function validateEvent($data) {
     return "name can't be empty";
   }
 
-  if (mb_strlen($name) > 100) {
+  if (strlen($name) > 100) {
     return "name is too long (100 characters max)";
   }
-  if (mb_strlen(trim($data['section'] ?? '')) > 50) {
+  if (strlen(trim($data['section'] ?? '')) > 50) {
     return "section is too long (50 characters max)";
   }
 
