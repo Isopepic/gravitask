@@ -18,7 +18,7 @@ if ($old === null) {
 }
 
 $merged = $old;
-foreach (['type', 'name', 'description', 'deadline', 'weight'] as $field) {
+foreach (['type', 'name', 'description', 'section', 'deadline', 'weight'] as $field) {
     $value = field($field);
     if ($value !== null) {
         $merged[$field] = $value;

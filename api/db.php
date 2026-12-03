@@ -57,7 +57,7 @@ function setTicket($userId, $ticket) {
 
 function listEvents($userId, $from=null, $to=null) {
     if ($from !== null && $to !== null) {
-        $sql = "SELECT id, type, name, description, deadline, weight FROM events
+        $sql = "SELECT id, type, name, description, section, deadline, weight FROM events
                 WHERE user_id = ? AND status = 'open' AND deadline BETWEEN ? AND ?
                 ORDER BY deadline ASC";
 
@@ -85,7 +85,7 @@ function addEvent($userId, $event) {
 
 function updateEvent($userId, $id, $fields) {
     $sql = "UPDATE events SET type = ?, name = ?, description = ?, section = ?, deadline = ?, weight = ? WHERE id = ? AND user_id = ?";
-    run($sql, "ssssiii", [$fields['type'], $fields['name'], $fields['description'], $fields['section'], $fields['deadline'], $fields['weight'], $id, $userId]);
+    run($sql, "sssssiii", [$fields['type'], $fields['name'], $fields['description'], $fields['section'], $fields['deadline'], $fields['weight'], $id, $userId]);
     return getEvent($userId, $id);
 }
 
@@ -108,6 +108,13 @@ function validateEvent($data) {
   $name = trim($data['name'] ?? '');
   if ($name === '') {
     return "name can't be empty";
+  }
+
+  if (mb_strlen($name) > 100) {
+    return "name is too long (100 characters max)";
+  }
+  if (mb_strlen(trim($data['section'] ?? '')) > 50) {
+    return "section is too long (50 characters max)";
   }
 
   $weight = (int) ($data['weight'] ?? 0);
