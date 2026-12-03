@@ -1,5 +1,5 @@
 const viewButtons = document.querySelectorAll(".radar-views button");
-const ticket = sessionStorage.getItem("ticket");
+const ticket = localStorage.getItem("ticket");
 const subjects = JSON.parse(localStorage.getItem("subjects") || "[]");
 let currentView = 7;
 
