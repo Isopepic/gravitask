@@ -27,9 +27,42 @@ const eventSubject = document.getElementById("eventSubject");
 const weeksContainer = document.getElementById("weeksContainer");
 
 // event buttons
+// the event being edited, or null when the popup adds a new event
+let editingEvent = null;
+
+// put the saved subjects back in the subject list after a refresh
+subjects.forEach(function (savedSubject) {
+    const option = document.createElement("option");
+    option.value = savedSubject.subjectName;
+    option.textContent = savedSubject.subjectName;
+    eventSubject.appendChild(option);
+});
+
+// event buttons
 openEventBtn.addEventListener("click", function () {
+    editingEvent = null;
+    eventForm.reset();
+    eventError.textContent = "";
+    eventPopup.querySelector("h2").textContent = "Add Event";
+    eventForm.querySelector("button[type=submit]").textContent = "Add Event";
     eventPopup.hidden = false;
 });
+
+// opens the same popup, filled with an event's values, to edit it
+function openEditForm(eventData) {
+    editingEvent = eventData;
+    document.getElementById("eventTitle").value = eventData.title;
+    document.getElementById("eventType").value = eventData.type;
+    monthField.value = String(eventData.deadline.getMonth() + 1);
+    dayField.value = String(eventData.deadline.getDate());
+    yearField.value = String(eventData.deadline.getFullYear());
+    document.getElementById("eventWeight").value = String(eventData.weight);
+    eventSubject.value = eventData.subject;
+    eventError.textContent = "";
+    eventPopup.querySelector("h2").textContent = "Edit Event";
+    eventForm.querySelector("button[type=submit]").textContent = "Save Changes";
+    eventPopup.hidden = false;
+}
 
 
 closeEventBtn.addEventListener("click", function () {
@@ -139,11 +172,12 @@ eventForm.addEventListener("submit", function (event) {
         eventError.textContent = "Please enter a valid due date.";
         return;
     }
-    // reset error msg
+
     eventError.textContent = "";
 
-    const newEvent = {
+        const newEvent = {
         title: document.getElementById("eventTitle").value,
+        type: document.getElementById("eventType").value,
         deadline: duedate,
         subject: eventSubject.value,
         weight: Number(document.getElementById("eventWeight").value)
@@ -151,20 +185,36 @@ eventForm.addEventListener("submit", function (event) {
 
 
     const deadline = duedate.toLocaleDateString("en-CA") + " 23:59:00";
+
+    const data = {
+        ticket: localStorage.getItem("ticket"),
+        type: newEvent.type,
+        name: newEvent.title,
+        section: newEvent.subject,
+        deadline: deadline,
+        weight: newEvent.weight
+    };
+
+    let url = "api/event_add.php";
+    if (editingEvent !== null) {
+        url = "api/event_update.php";
+        data.id = editingEvent.id;
+    } else {
+        data.description = "";
+    }
+
     apiPost (
-        "api/event_add.php",
-        {
-            ticket: localStorage.getItem("ticket"),
-            type: "task",
-            name: newEvent.title,
-            description: "",
-            section: newEvent.subject,
-            deadline: deadline,
-            weight: newEvent.weight
-        },
+        url,
+        data,
 
         function(answer) {
             newEvent.id = answer.id;
+
+            if (editingEvent !== null) {
+                editingEvent.card.remove();
+                editingEvent = null;
+            }
+
             events.push(newEvent);
             displayEvent(newEvent);
 
@@ -448,7 +498,17 @@ function displayEvent(eventData) {
             }
         );
     });
-    card.appendChild(deleteBtn);
+    
+        card.appendChild(deleteBtn);
+
+    eventData.card = card;
+    const editBtn = document.createElement("button");
+    editBtn.textContent = "Edit";
+    editBtn.className = "delete-btn";
+    editBtn.addEventListener("click", function () {
+        openEditForm(eventData);
+    });
+    card.appendChild(editBtn);
 }
 
 
@@ -460,6 +520,7 @@ apiPost("api/events.php", { ticket: localStorage.getItem("ticket") },
             const oldEvent = {
                 id: row.id,
                 title: row.name,
+                type: row.type,
                 subject: row.section,
                 weight: Math.min(Number(row.weight), 5),
                 deadline: new Date(row.deadline.replace(" ", "T"))

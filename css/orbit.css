@@ -108,7 +108,8 @@
     scale: 1.15;
 }
 
-.task-dot:hover .task-info {
+.task-dot:hover .task-info,
+.task-dot.open .task-info {
     display: block;
 }
 

@@ -66,7 +66,9 @@ function displayDot(task, index) {
 
     taskinfo.textContent = task.name + " | Due: " + task.deadline.slice(0,10) + " | Weight: " + task.weight;
     dot.append(taskinfo);
-
+    dot.addEventListener("click", function () {
+        dot.classList.toggle("open");
+    });
     radar.appendChild(dot);
 
     // Position from orbitmath.js. Wiring written with an LLM (Claude) for Ismaël.
@@ -90,7 +92,6 @@ apiPost(
     { ticket: ticket },
 
     function(answer) {
-        console.log("Events for PHP: ", answer);
         radarEvents = answer;
         refreshRadar();
     },

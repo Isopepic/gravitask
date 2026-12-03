@@ -21,6 +21,11 @@ Not hand written (written with an LLM, Claude), Ismaël's part
 - js/calendar.js: loading saved events, Delete button
 - css/style.css: .delete-btn
 - js/orbit.js: dot placement using orbitmath.js
-Use of LLMs for some debugging
+Use of LLMs for some debugging and testing
+
+Written with the help of an LLM, Mauricio's part
+- js/calendar.js: Edit button and edit form, event type choice, keeping subjects after a refresh
+- js/orbit.js, css/orbit.css: click a satellite to open its card
+- api/db.php: updateEvent() type fix, length checks in validateEvent()
 
 External API: Google Gemini. Libraries: none.
