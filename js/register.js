@@ -25,6 +25,9 @@ registerForm.addEventListener("submit", function(event) {
 
         function(answer) {
             localStorage.setItem("ticket", answer.ticket);
+            /* Ismaël fix : add account deletion*/
+            localStorage.setItem("username", username);
+            /* */
 
             passwordMismatch.textContent = "";
             document.getElementById("registerSuccess").textContent = "Registration successful!";

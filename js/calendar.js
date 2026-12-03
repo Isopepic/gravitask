@@ -14,7 +14,7 @@ const cancelEventBtn = document.getElementById("cancelEventBtn");
 const closeSubjectBtn = document.getElementById("closeSubjectBtn");
 const cancelSubjectBtn = document.getElementById("cancelSubjectBtn");
 
-const subjects = JSON.parse(localStorage.getItem("subjects") || "[]");
+const subjects = JSON.parse(localStorage.getItem("subjects_" + localStorage.getItem("username")) || "[]");
 const events = [];
 
 const subjectForm = document.getElementById("addSubjectForm");
@@ -272,7 +272,7 @@ subjectForm.addEventListener("submit", function (event) {
     };
 
     subjects.push(newSubject);
-    localStorage.setItem("subjects", JSON.stringify(subjects));
+    localStorage.setItem("subjects_" + localStorage.getItem("username"), JSON.stringify(subjects));
 
     //add subject to the add event
     const option = document.createElement("option");

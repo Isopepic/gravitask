@@ -19,6 +19,9 @@ loginForm.addEventListener("submit", function(event) {
         function(answer) {
 
             localStorage.setItem("ticket", answer.ticket);
+            /* Ismaël fix : add account deletion*/
+            localStorage.setItem("username", username);
+            /* */
             window.location.href = "orbit.html";
 
 
