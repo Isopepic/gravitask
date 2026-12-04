@@ -147,7 +147,7 @@ body {
 
 .authpage {
     background-color: #F5EFE6;
-    min-height: calc(100vh - 100px);
+    min-height: calc(100vh - 100px); /*function found with claude*/
     
     display: flex;
     justify-content: center;

@@ -119,6 +119,7 @@ function validateDate(dayInput, monthInput, yearInput) {
 
     let year = today.getFullYear();
 
+    /* Written with help of claude */
     if (!/^\d{1,2}$/.test(dayInput.trim())) { // check if day valid
         return null;
     }
@@ -129,6 +130,8 @@ function validateDate(dayInput, monthInput, yearInput) {
         }
         year = Number(yearInput);
     }
+
+    /* --- */
 
     
 
@@ -274,14 +277,14 @@ subjectForm.addEventListener("submit", function (event) {
         return;
     }
 
-    for (const usedTuple of subjects) {
+    for (const usedTuple of subjects) { // chekcs for duplicates
         if (subjectName === usedTuple.subjectName) {
             subjectError.textContent = "No duplicate subject allowed.";
             return;
         }
 
     }
-    // making the subject tuple
+    // making the subject tuple (subj, color)
     const newSubject = {
     subjectName: subjectName,
     subjectColor: selectedColor.value
@@ -531,6 +534,7 @@ function displayEvent(eventData) {
 
 
 generateWeeks();
+
 // Loading saved events: written with an LLM (Claude).
 apiPost("api/events.php", { ticket: localStorage.getItem("ticket") },
     function (saved) {

@@ -3,6 +3,7 @@
 const loginForm = document.getElementById("loginForm");
 const loginError = document.getElementById("loginError");
 
+// subit button of login form
 loginForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -11,7 +12,6 @@ loginForm.addEventListener("submit", function(event) {
 
 
     //send info to php
-    // the thingy is apiPost(url, data, ok, fail)
     apiPost(
         "api/login.php",
         {username: username, password: password},

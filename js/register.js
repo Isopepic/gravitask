@@ -4,6 +4,7 @@
 const registerForm = document.getElementById("registerForm");
 const passwordMismatch = document.getElementById("passwordMismatch");
 
+// submit button of the register form
 registerForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -19,7 +20,6 @@ registerForm.addEventListener("submit", function(event) {
     }
 
     //send info to php
-    // the thingy is apiPost(url, data, ok, fail)
     apiPost(
         "api/register.php",
         {username: username, password: password},
