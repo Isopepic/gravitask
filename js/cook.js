@@ -1,4 +1,5 @@
 // Author: Ismaël
+// Written with an LLM (Claude): the gauge (COOK_LEVELS, drawGauge).
 
 function loadCook() {
     const ticket = localStorage.getItem('ticket');
@@ -24,7 +25,6 @@ function drawFace(face) {
       document.getElementById('cookometerEmojis').innerHTML = faces[face];
   }
 
-// Gauge written with an LLM (Claude) for Ismaël.
 // Same thresholds as faceFor() in api/cook.php.
 const GAUGE_MAX = 120;
 const COOK_LEVELS = [

@@ -1,4 +1,5 @@
 /* Author : Norah */
+/* Modified by : Ismaël - saves the username (one subject list per user). */
 
 const loginForm = document.getElementById("loginForm");
 const loginError = document.getElementById("loginError");
@@ -19,9 +20,7 @@ loginForm.addEventListener("submit", function(event) {
         function(answer) {
 
             localStorage.setItem("ticket", answer.ticket);
-            /* Ismaël fix : add account deletion*/
             localStorage.setItem("username", username);
-            /* */
             window.location.href = "orbit.html";
 
 

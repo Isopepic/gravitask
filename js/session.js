@@ -1,4 +1,5 @@
-// Wiring written with an LLM (Claude) for Ismaël.
+// Author: Ismaël
+// Written with an LLM (Claude): this whole file.
 // Keeps the login ticket: protects the inner pages and handles Logout.
 
 function currentTicket() {

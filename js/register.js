@@ -1,4 +1,5 @@
 /* Author : Norah */
+/* Modified by : Ismaël - saves the username (one subject list per user). */
 /* Modified by : Mauricio Letort - registration success message before going to login. */
 
 const registerForm = document.getElementById("registerForm");
@@ -26,9 +27,7 @@ registerForm.addEventListener("submit", function(event) {
 
         function(answer) {
             localStorage.setItem("ticket", answer.ticket);
-            /* Ismaël fix : add account deletion*/
             localStorage.setItem("username", username);
-            /* */
 
             /* Mauricio fix : registration success message */
             passwordMismatch.textContent = "";

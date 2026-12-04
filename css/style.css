@@ -1,5 +1,6 @@
 /* Author : Norah */
 /* Modified by : Mauricio Letort - .success-message (registration success). */
+/* Modified by : Ismaël - .delete-btn, written with an LLM (Claude). */
 
 
 * {
@@ -554,7 +555,6 @@ body {
 /* */
 
 /*delete button*/
-/* .delete-btn: written with an LLM (Claude). */
 .delete-btn {
     margin-top: 6px;
     padding: 4px 10px;

@@ -1,10 +1,10 @@
 <?php
 // Author: Ismaël
+// Written with an LLM (Claude): loadBands.
 require_once 'util.php';
 require_once 'auth.php';
 require_once 'db.php';
 
-// loadBands: written with an LLM (Claude).
 function loadBands() {
     $json = file_get_contents(__DIR__ . '/../shared/bands.json');
     return json_decode($json, true);

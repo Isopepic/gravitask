@@ -1,5 +1,6 @@
 <?php
 // Author: Ismaël
+// Written with an LLM (Claude): askLLM (sends the prompt to Gemini; our server has no curl).
 require_once 'util.php';
 require_once 'auth.php';
 require_once 'db.php';
@@ -26,7 +27,6 @@ function buildPrompt($events) {
     $s = "You are a student advisor who reduces the student's stress and anxiety. Today's date and time: " . date('l Y-m-d H:i') . ". The events: " . json_encode($list) . ". In at most 3 short sentences, say what to do first and why. Calm and concrete.";
     return $s;
 }
-// Sends the prompt to Gemini. Rewritten with an LLM (Claude): our server has no curl.
 function askLLM($prompt) {
     $url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent';
     $body = json_encode(['contents' => [['parts' => [['text' => $prompt]]]]]);

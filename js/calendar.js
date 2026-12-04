@@ -3,6 +3,9 @@
    api/event_update.php), task/happening type choice, and saved subjects kept in the
    subject list after a refresh. Each part is marked "Mauricio fix" below.
    Written with an LLM (Claude). */
+/* Modified by : Ismaël
+   - loading saved events and the Delete button, written with an LLM (Claude)
+   - one subject list per user */
 
 
 /* all html elmts */
@@ -503,7 +506,6 @@ function displayEvent(eventData) {
     card.appendChild(title);
     card.appendChild(deadline);
 
-    // Delete button: written with an LLM (Claude).
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "Delete";
     deleteBtn.className = "delete-btn";
@@ -535,7 +537,6 @@ function displayEvent(eventData) {
 
 generateWeeks();
 
-// Loading saved events: written with an LLM (Claude).
 apiPost("api/events.php", { ticket: localStorage.getItem("ticket") },
     function (saved) {
         saved.forEach(function (row) {

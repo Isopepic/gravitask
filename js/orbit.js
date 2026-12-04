@@ -1,6 +1,9 @@
 /* Author : Norah */
 /* Modified by : Mauricio Letort - click a satellite to keep its card open
    (marked "Mauricio fix" below).*/
+/* Modified by : Ismaël
+   - dot placement using orbitmath.js, written with an LLM (Claude)
+   - ticket read from localStorage, one subject list per user */
 
 const viewButtons = document.querySelectorAll(".radar-views button");
 const ticket = localStorage.getItem("ticket");
@@ -77,7 +80,7 @@ function displayDot(task, index) {
     /* */
     radar.appendChild(dot);
 
-    // Position from orbitmath.js. Wiring written with an LLM (Claude) for Ismaël.
+    // Position from orbitmath.js.
     // each view button has its own scale in shared/bands.json
     const scale = bands.scales[[1, 7, 60, 180].indexOf(currentView)];
     // radiusFor gives 0 to 450, the radar goes from the middle (0%) to the edge (49%)
